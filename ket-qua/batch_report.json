@@ -1,0 +1,61 @@
+[
+  {
+    "lot": "lo3",
+    "flag": true,
+    "type": "L-Z",
+    "evidence": {
+      "median_base_car": -1.719,
+      "n_car": 138,
+      "median_base_cyclist": -1.546,
+      "n_cyclist": 38,
+      "median_base_pedestrian": -1.73,
+      "n_pedestrian": 7,
+      "ref_pedestrian": -1.46
+    },
+    "rule": "batch_rule_base"
+  },
+  {
+    "lot": "lo3",
+    "flag": true,
+    "type": "L-SIZE",
+    "evidence": {
+      "median_lwh_car": {
+        "l": 4.02,
+        "w": 1.74,
+        "h": 1.5
+      },
+      "inside_car": 0.609,
+      "n_car": 138,
+      "median_lwh_cyclist": {
+        "l": 1.89,
+        "w": 0.71,
+        "h": 1.74
+      },
+      "inside_cyclist": 0.974,
+      "n_cyclist": 38,
+      "median_lwh_pedestrian": {
+        "l": 0.88,
+        "w": 0.78,
+        "h": 1.78
+      },
+      "inside_pedestrian": 0.714,
+      "n_pedestrian": 7
+    },
+    "rule": "batch_rule_size"
+  },
+  {
+    "lot": "lo3",
+    "flag": true,
+    "type": "L-OTHER",
+    "evidence": {
+      "n": 183,
+      "frac_e2": 0.257,
+      "n_e2": 47,
+      "frac_e3": 0.011,
+      "n_e3": 2,
+      "frac_e6": 0.022,
+      "n_e6": 4
+    },
+    "rule": "batch_rule_flagged"
+  }
+]

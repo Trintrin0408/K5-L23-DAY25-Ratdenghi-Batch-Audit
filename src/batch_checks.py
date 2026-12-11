@@ -124,7 +124,109 @@ def batch_rule_base(lot, ctx):
     return {"flag": flag, "type": "L-Z" if flag else "L-NONE", "evidence": evidence}
 
 
-# Add batch_rule_* for the other lot-level types you planned (L-YAW, L-SIZE, L-XY, ...).
+def batch_rule_size(lot, ctx):
+    """Median l/w/h per class and fraction inside Table 4.3. Flag when < 0.8 inside (n >= 5)."""
+    evidence, flag = {}, False
+    for cls, bounds in SIZES.items():
+        group = [b for b in lot if b["label"] == cls]
+        if len(group) < 5:
+            continue
+        med = {k: round(statistics.median(b[k] for b in group), 2) for k in "lwh"}
+        inside = sum(all(low <= b[k] <= high for k, (low, high) in zip("lwh", bounds)) for b in group)
+        frac = round(inside / len(group), 3)
+        evidence[f"median_lwh_{cls.lower()}"] = med
+        evidence[f"inside_{cls.lower()}"] = frac
+        evidence[f"n_{cls.lower()}"] = len(group)
+        if frac < 0.8:
+            flag = True
+    return {"flag": flag, "type": "L-SIZE" if flag else "L-NONE", "evidence": evidence}
+
+
+def batch_rule_ground(lot, ctx):
+    """Median of base - ctx.ground_z per class. Flag when |offset| > 0.3 m (n >= 5)."""
+    evidence, flag = {}, False
+    for cls in SIZES:
+        offsets = []
+        for b in lot:
+            if b["label"] != cls:
+                continue
+            ground = ctx.ground_z(b)
+            if ground is not None:
+                offsets.append(base(b) - ground)
+        if len(offsets) < 5:
+            continue
+        med = round(statistics.median(offsets), 3)
+        evidence[f"median_ground_offset_{cls.lower()}"] = med
+        evidence[f"n_{cls.lower()}"] = len(offsets)
+        if abs(med) > 0.3:
+            flag = True
+    return {"flag": flag, "type": "L-Z" if flag else "L-NONE", "evidence": evidence}
+
+
+def batch_rule_xy(lot, ctx):
+    """Median offset between box center and the center of ctx.points_in per class. Flag when > 0.3 m (n >= 5)."""
+    evidence, flag = {}, False
+    for cls in SIZES:
+        dxs, dys = [], []
+        for b in lot:
+            if b["label"] != cls:
+                continue
+            pts = ctx.points_in(b)
+            if len(pts) < 5:
+                continue
+            dxs.append(b["x"] - float(pts[:, 0].mean()))
+            dys.append(b["y"] - float(pts[:, 1].mean()))
+        if len(dxs) < 5:
+            continue
+        mdx, mdy = round(statistics.median(dxs), 3), round(statistics.median(dys), 3)
+        evidence[f"median_dx_{cls.lower()}"] = mdx
+        evidence[f"median_dy_{cls.lower()}"] = mdy
+        evidence[f"n_{cls.lower()}"] = len(dxs)
+        if abs(mdx) > 0.3 or abs(mdy) > 0.3:
+            flag = True
+    return {"flag": flag, "type": "L-XY" if flag else "L-NONE", "evidence": evidence}
+
+
+def _yaw_gap(a, b):
+    gap = abs(a - b) % math.tau
+    return min(gap, math.tau - gap)
+
+
+def batch_rule_yaw(lot, ctx):
+    """Fraction of Cyclists whose nearest Car within 8 m is heading the opposite way. Flag when > 0.5 (n >= 5)."""
+    evidence, flag = {}, False
+    pairs = opposite = 0
+    for c in (b for b in lot if b["label"] == "Cyclist"):
+        cars = [o for o in ctx.neighbors(c, 8.0) if o["label"] == "Car"]
+        if not cars:
+            continue
+        near = min(cars, key=lambda o: math.hypot(o["x"] - c["x"], o["y"] - c["y"]))
+        pairs += 1
+        if _yaw_gap(c["yaw"], near["yaw"]) > 3 * math.pi / 4:
+            opposite += 1
+    if pairs >= 5:
+        frac = round(opposite / pairs, 3)
+        evidence.update(cyclist_car_pairs=pairs, opposite=opposite, frac_opposite=frac)
+        flag = frac > 0.5
+    return {"flag": flag, "type": "L-YAW" if flag else "L-NONE", "evidence": evidence}
+
+
+def batch_rule_flagged(lot, ctx):
+    """Fraction of boxes flagged by each box rule's E code. Flag when any code exceeds 0.2."""
+    box_rules = [f for n, f in globals().items() if n.startswith("rule_") and callable(f)]
+    counts = {}
+    for b in lot:
+        for rule in box_rules:
+            for code in rule(b, ctx):
+                counts[code] = counts.get(code, 0) + 1
+    evidence, flag = {"n": len(lot)}, False
+    for code, n in sorted(counts.items()):
+        frac = round(n / len(lot), 3) if lot else 0.0
+        evidence[f"frac_{code.lower()}"] = frac
+        evidence[f"n_{code.lower()}"] = n
+        if frac > 0.2:
+            flag = True
+    return {"flag": flag, "type": "L-OTHER" if flag else "L-NONE", "evidence": evidence}
 
 
 def read_lot(path):
