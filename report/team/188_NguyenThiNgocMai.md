@@ -37,6 +37,13 @@ Sau một phép sửa, bằng chứng nào cho bạn giữ hay hoàn tác? Nêu 
 
 Trả lời sau khi hoàn thành T4.
 
+Sau phép sửa lo1, em chạy lại batch_checks.py để đối chiếu với báo cáo ban đầu. Trung vị đáy Cyclist thay đổi từ -1,183 m thành -1,253 m, tiến gần tham chiếu -1,56 m. Số cờ E2 giảm từ 90 xuống 87 và tổng cờ giảm từ 110 xuống 104.
+
+Tuy nhiên, độ lệch còn lại là +0,307 m, vẫn vượt ngưỡng 0,3 m. Vì vậy, giảm số cờ chưa đủ để kết luận đã sửa xong lỗi cả lô.
+
+Để quyết định giữ hay hoàn tác phép sửa, cần kiểm tra ít nhất hai box khác với các box đã dùng để xác định phép sửa, đối chiếu đáy cuboid với mặt đất và điểm LiDAR. Nếu chỉ số tốt hơn nhưng hình học thực tế xấu đi hoặc phát sinh lỗi mới thì không được tự động giữ phép sửa.
+
+Hiện em đã thực hiện đối chiếu bằng script; chưa có đủ bằng chứng xác minh trực quan độc lập trong hồ sơ để kết luận cuối cùng.
 ### Câu 3
 
 Nếu lô sau sửa chỉ còn 7 box đủ điều kiện QC, nhóm chọn quyết định gì và ghi ở đâu?
