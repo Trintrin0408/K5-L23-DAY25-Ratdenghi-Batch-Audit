@@ -11,5 +11,5 @@ lo3,box,Car,dz,s03f45:p13,E2 ha day ve ground_z; dz=-1.0604,1,+1.060,0.000,Y
 lo3,box,Cyclist,dz,s03f14:p7; s03f45:p4,E2 ha day ve ground_z; dz=-0.4157;-0.6272,2,+0.416;+0.627,0.000;0.000,Y
 lo3,box,Car,scale,s03f14:p10,E3 kich thuoc; l=3.063 < 3.8,1,3.063,3.800,Y
 lo3,class,Cyclist,relabel+scale,s03f45:p23,E3: Pedestrian l=1.509 qua dai -> Cyclist; l 1.509->1.6,1,Pedestrian,Cyclist,Y
-lo6,lo,All,dz,-0.5,L-Z: systematic height offset; E2 reduced after correction,192,135,76,N
+lo6,lo,All,dz,-0.5,L-Z: systematic height offset; E2 reduced after correction,192,135,76,Y
 lo4,lo,Car,scale+keep-base,l x1.15; w x1.16; h x1.17,L-SIZE: Car bi thu nho ~0.86 lan ca lo; giu nguyen day box,135,"(3.54, 1.49, 1.27)","(4.07, 1.72, 1.49)",N
