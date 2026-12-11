@@ -11,11 +11,13 @@ Mỗi người một dòng. Giữ nguyên cột MSSV vì `labkit` đối chiếu
 
 | MSSV | Họ và tên | Mã vai | Phần việc |
 | --- | --- | --- | --- |
-| 2A202603188 | Nguyễn Thị Ngọc Mai | P1 | Phụ trách hướng dẫn; máy giữ task lo1, lo2 |
-| 2A202603125 | Lê Trung Sang | P2 | Phụ trách script; máy giữ task lo3 |
-| 2A202603120 | Nguyễn Anh Tiến | P3 | Phụ trách nhật ký; máy giữ task lo4 |
-| 2A202603077 | Lương Hoàng Bảo Trân | P4 | Phụ trách QC; máy giữ task lo5 |
-| 2A202603164 | Vũ Tuyết Trinh | P5 | Nhắc giờ, đổi vòng, tên tệp, slide; máy giữ task lo6 |
+| 188 | Nguyễn Thị Ngọc Mai | P1 | Phụ trách hướng dẫn; máy giữ task lo1, lo2 |
+| 125 | Lê Trung Sang | P2 | Phụ trách script; máy giữ task lo3 |
+| 120 | Nguyễn Anh Tiến | P3 | Phụ trách nhật ký; máy giữ task lo4 |
+| 077 | Lương Hoàng Bảo Trân | P4 | Phụ trách QC; máy giữ task lo5 |
+| 164 | Vũ Tuyết Trinh | P5 | Nhắc giờ, đổi vòng, tên tệp, slide; máy giữ task lo6 |
+
+Cột MSSV ghi 3 số cuối vì `labkit` chỉ nhận MSSV toàn chữ số. MSSV đầy đủ: Mai 2A202603188 · Sang 2A202603125 · Tiến 2A202603120 · Trân 2A202603077 · Trinh 2A202603164.
 
 ## Chia vòng
 
