@@ -1,3 +1,9 @@
 lot,frame,box_id,class,pass,reviewer,opened,code,level,scope,fixed,note
 lo6,s01f56,p11,Car,3,P2,Y,OK,,box,Y,"Truoc base-ground_z +0.476 m (noi); sau -0.024 m (sat dat); nin 1139->1402"
 lo6,s03f57,p12,Car,3,P2,Y,OK,,box,Y,"Truoc base-ground_z +0.599 m (noi); sau +0.099 m (sat dat); nin 1235->1275"
+lo5,s01f18,p9,Car,2,P5,Y,E6,chinh,box,N,"pp_id 338; 0 diem LiDAR du score 0.92; box ma"
+lo5,s02f33,p2,Car,2,P5,Y,E6,chinh,box,N,"pp_id 166; 1 diem; score 0.22; box ma"
+lo5,s01f18,p21,Pedestrian,2,P5,Y,E2,chinh,box,N,"pp_id 487; day cao hon dat +0.74 m; kem E3 (l 1.17 m)"
+lo5,s04f58,p13,Car,2,P5,Y,OK,,box,N,"pp_id 374; box khong co; dat +0.07 m; yaw khop xe ben canh"
+lo4,s04f07,p6,Car,3,P5,Y,OK,,box,Y,"pp_id 156; sau sua 4.06x1.58x1.29 -> 4.67x1.83x1.51 m; nin 2424->4379; om tron xe"
+lo4,s05f09,p5,Car,3,P5,Y,OK,,box,Y,"pp_id 419; sau sua 4.00x1.52x1.24 -> 4.60x1.76x1.45 m; nin 1160->2319; om tron xe"
