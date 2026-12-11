@@ -1,0 +1,24 @@
+# TK-3 · Box ma đè lên chính xe thu dữ liệu ở mọi lô
+
+- **Mã:** TK-3
+- **Batch:** lo1, lo2, lo3, lo4, lo5, lo6 (ví dụ chính ở lo6 và lo4)
+- **Mức:** chinh (đáng kể)
+- **Trạng thái:** mở
+- **Kiểu:** E6
+- **Hiện tượng:** 29 box (gần 1 box mỗi frame, 36 frame) có tâm cách gốc toạ độ LiDAR dưới 1,5 m, tức nằm đè lên chính xe thu dữ liệu, với 200–650 điểm bên trong.
+- **Bằng chứng:**
+  - Đếm trên `prelabel.json` của 6 lô (bán kính 50 m, như `src/batch_checks.py`), box có tâm cách gốc < 1,5 m: lo1 5 · lo2 1 · lo3 6 · lo4 5 · lo5 5 · lo6 7. Lỗi có ở mọi lô với số lượng gần như nhau, nên đây là lỗi của model, không phải lỗi của một lô.
+  - Box Car bình thường ở các lô có tâm cách gốc vài mét trở lên. Hai box Car không thể có tâm cách nhau dưới 1,5 m, và xe thu dữ liệu chiếm đúng vùng quanh gốc (đầu xe ở phía −y).
+  - Box ma có điểm LiDAR bên trong (vd 636 điểm ở lo6 s05f41 p23) vì model nhận nhầm điểm phản xạ từ thân xe thu dữ liệu.
+  - Điểm tin cậy thấp khi có ghi: `pp_score` 0,34–0,51, so với 0,93–0,94 ở các box Car rõ ràng (vd lo6 s04f47 p8, s01f43 p19). 14/29 box để trống `pp_score`.
+  - Kích thước giống Car (vd lo6 s05f41 p23: 3,72 × 1,63 × 1,45 m) nên không bị quy tắc kích thước E3 bắt; rule E6 (< 5 điểm) cũng không bắt vì box có nhiều điểm.
+  - Cần xác nhận bằng mắt: mở box lo6 s05f41 p23 (`pp_id` 479) trong CVAT, xem view Top (box nằm giữa vòng quét quanh gốc) và ảnh camera trước (thấy nắp ca-pô xe mình, không có xe khác). Ghi lượt mở vào `audit_log.csv`.
+- **Ví dụ:**
+  - lo6 s05f41 p23 · `pp_id` 479 · tâm cách gốc 0,29 m · 636 điểm · `pp_score` trống
+  - lo6 s02f34 p18 · `pp_id` 354 · 0,42 m · 602 điểm · `pp_score` 0,47
+  - lo4 s02f27 p12 · `pp_id` 13 · 0,28 m · 420 điểm · `pp_score` trống
+  - lo4 s02f06 p27 · `pp_id` 777 · 0,45 m · 447 điểm · `pp_score` 0,43
+  - lo2 s05f28 p26 · Truck · 0,22 m · 651 điểm
+- **Tác động:** 29 box Car/Truck sai trên 1.092 box (khoảng 2,7%), lặp ở gần mọi frame. Nếu Release, dữ liệu huấn luyện sẽ dạy model rằng luôn có một chiếc xe ở vị trí của xe mình; mỗi box cũng tốn 0,3 công xoá khi sửa nhãn. Lỗi này không làm một lô "hỏng" hơn lô khác nên không đổi quyết định Release/Hold/Rework của lô.
+- **Đề nghị:** đội model lọc điểm của xe thu dữ liệu trước khi suy luận (bỏ điểm trong khối xe quanh gốc toạ độ), hoặc bỏ mọi box có tâm nằm trong khối đó sau suy luận; kiểm tra lại ngưỡng `pp_score` vì các box này đều có điểm thấp.
+- **Đã làm:** chưa xoá trong tệp `lo<n>_fixed.json`. Nếu nhóm quyết định xoá, dùng `--drop` của `scripts/fix_lot.py` cho từng box trên, ghi một dòng `fix_log.csv` mỗi lô, rồi chạy lại `batch_checks.py --fixed`.
