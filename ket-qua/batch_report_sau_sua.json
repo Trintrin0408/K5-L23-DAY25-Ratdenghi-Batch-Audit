@@ -190,11 +190,11 @@
     "type": "L-SIZE",
     "evidence": {
       "median_lwh_car": {
-        "l": 3.54,
-        "w": 1.49,
-        "h": 1.27
+        "l": 4.07,
+        "w": 1.72,
+        "h": 1.49
       },
-      "inside_car": 0.0,
+      "inside_car": 0.533,
       "n_car": 135,
       "median_lwh_cyclist": {
         "l": 1.9,
@@ -219,12 +219,12 @@
     "type": "L-OTHER",
     "evidence": {
       "n": 170,
-      "frac_e2": 0.306,
-      "n_e2": 52,
-      "frac_e3": 0.288,
-      "n_e3": 49,
-      "frac_e6": 0.053,
-      "n_e6": 9
+      "frac_e2": 0.324,
+      "n_e2": 55,
+      "frac_e3": 0.012,
+      "n_e3": 2,
+      "frac_e6": 0.018,
+      "n_e6": 3
     },
     "rule": "batch_rule_flagged"
   },
