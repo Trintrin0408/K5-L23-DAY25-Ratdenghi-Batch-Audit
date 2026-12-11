@@ -8,7 +8,7 @@ QC rút trên bản cuối của từng lô: `lo1_fixed.json`, `lo2_fixed.json`,
 |---|---|---|---|---:|---|---|
 | lo1 | Release | L-XY (cả lô), đã sửa | _chờ QC_ /11 | _chờ QC_ | cảm biến | Mọi box lệch (+0,40; −0,35) m so với cụm điểm; dịch ngược: điểm trong box 30 409 → 45 596 (+50%), box < 5 điểm 15 → 5; 5 lô khác không lệch. Lỗi lẻ đã sửa: 3 box ma, 2 box E2 |
 | lo2 | Release | L-NONE | _chờ QC_ /9 | _chờ QC_ | – | Car +0,08 m so với mặt đất, 53% trong Bảng 4.3; cờ L-XY là nhầm (lệch tâm ra xa xe thu như mọi lô); 4 box E3 đã sửa |
-| lo3 | Release | L-NONE | _chờ QC_ /13 | _chờ QC_ | – | Car đáy −1,73 m, 61% trong Bảng 4.3; 4 box ma, 3 box E2, 2 box E3 đã sửa |
+| lo3 | Release | L-NONE | 0/13 | 0 | – | Car đáy −1,73 m, 61% trong Bảng 4.3; 4 box ma, 3 box E2, 2 box E3 đã sửa |
 | lo4 | Release | L-SIZE (Car), đã sửa | 0/8 | 0 | quy trình | Car 3,54 → 4,07 m dài, 0% → 53% trong Bảng 4.3, E3 49 → 2; xác minh 2 box (TK-2) |
 | lo5 | Release | L-NONE | 2/8 | 0 | – | Car +0,14 m so với mặt đất, 69% trong Bảng 4.3; soi 4 box: 3 lỗi lẻ (2 box ma, 1 Pedestrian lơ lửng), giữ pre-label gốc; QC: 2 Cyclist E2, một nổi +0,8 m, một chìm −0,55 m (lệch hai chiều ngược nhau nên là lỗi lẻ) |
 | lo6 | Release | L-Z (cả lô), đã sửa | 1/11 | 0 | cảm biến | Đáy Car so với mặt đất +0,52 → +0,02 m, E2 135 → 76; xác minh 2 box (TK-1); QC: 1 Cyclist còn nổi +0,51 m (lỗi lẻ) |
