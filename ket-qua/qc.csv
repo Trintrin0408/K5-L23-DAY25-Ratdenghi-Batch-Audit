@@ -1,24 +1,24 @@
 lot,frame,box_id,class,lot_sha256,reviewer,code,level,note
-lo1,s01f29,p29,Cyclist,1b3f6a5de75b31cc2a30edebc0cd028f7837c0b44fff7cfcae1fb6ca30f3bf48,,,,
-lo1,s01f59,p31,Car,1b3f6a5de75b31cc2a30edebc0cd028f7837c0b44fff7cfcae1fb6ca30f3bf48,,,,
-lo1,s03f21,p13,Car,1b3f6a5de75b31cc2a30edebc0cd028f7837c0b44fff7cfcae1fb6ca30f3bf48,,,,
-lo1,s03f21,p17,Car,1b3f6a5de75b31cc2a30edebc0cd028f7837c0b44fff7cfcae1fb6ca30f3bf48,,,,
-lo1,s03f49,p30,Car,1b3f6a5de75b31cc2a30edebc0cd028f7837c0b44fff7cfcae1fb6ca30f3bf48,,,,
-lo1,s03f49,p35,Car,1b3f6a5de75b31cc2a30edebc0cd028f7837c0b44fff7cfcae1fb6ca30f3bf48,,,,
-lo1,s04f15,p4,Car,1b3f6a5de75b31cc2a30edebc0cd028f7837c0b44fff7cfcae1fb6ca30f3bf48,,,,
-lo1,s04f15,p16,Car,1b3f6a5de75b31cc2a30edebc0cd028f7837c0b44fff7cfcae1fb6ca30f3bf48,,,,
-lo1,s04f15,p24,Car,1b3f6a5de75b31cc2a30edebc0cd028f7837c0b44fff7cfcae1fb6ca30f3bf48,,,,
-lo1,s05f39,p33,Car,1b3f6a5de75b31cc2a30edebc0cd028f7837c0b44fff7cfcae1fb6ca30f3bf48,,,,
-lo1,s05f39,p40,Cyclist,1b3f6a5de75b31cc2a30edebc0cd028f7837c0b44fff7cfcae1fb6ca30f3bf48,,,,
-lo2,s01f05,p9,Car,fb5bde3bcdb7b8eb6e071c6274bf9a64ad839af7c8bb9e7db24b84bc6735c706,,,,
-lo2,s01f05,p19,Pedestrian,fb5bde3bcdb7b8eb6e071c6274bf9a64ad839af7c8bb9e7db24b84bc6735c706,,,,
-lo2,s01f44,p34,Cyclist,fb5bde3bcdb7b8eb6e071c6274bf9a64ad839af7c8bb9e7db24b84bc6735c706,,,,
-lo2,s02f22,p19,Car,fb5bde3bcdb7b8eb6e071c6274bf9a64ad839af7c8bb9e7db24b84bc6735c706,,,,
-lo2,s03f33,p5,Car,fb5bde3bcdb7b8eb6e071c6274bf9a64ad839af7c8bb9e7db24b84bc6735c706,,,,
-lo2,s03f33,p6,Cyclist,fb5bde3bcdb7b8eb6e071c6274bf9a64ad839af7c8bb9e7db24b84bc6735c706,,,,
-lo2,s05f28,p3,Cyclist,fb5bde3bcdb7b8eb6e071c6274bf9a64ad839af7c8bb9e7db24b84bc6735c706,,,,
-lo2,s05f28,p26,Truck,fb5bde3bcdb7b8eb6e071c6274bf9a64ad839af7c8bb9e7db24b84bc6735c706,,,,
-lo2,s05f28,p31,Car,fb5bde3bcdb7b8eb6e071c6274bf9a64ad839af7c8bb9e7db24b84bc6735c706,,,,
+lo1,s01f29,p29,Cyclist,1b3f6a5de75b31cc2a30edebc0cd028f7837c0b44fff7cfcae1fb6ca30f3bf48,P1,OK,,"pp_id 294; day -1.44 / dat -1.42 m; 131 diem"
+lo1,s01f59,p31,Car,1b3f6a5de75b31cc2a30edebc0cd028f7837c0b44fff7cfcae1fb6ca30f3bf48,P1,E2,chinh,"pp_id 615; day noi ~+0.65 m; 24 diem than xe nam duoi day box"
+lo1,s03f21,p13,Car,1b3f6a5de75b31cc2a30edebc0cd028f7837c0b44fff7cfcae1fb6ca30f3bf48,P1,OK,,"pp_id 745; day lech dat +0.07 m; 116 diem"
+lo1,s03f21,p17,Car,1b3f6a5de75b31cc2a30edebc0cd028f7837c0b44fff7cfcae1fb6ca30f3bf48,P1,OK,,"pp_id 274; xe xa 43 m; day chim ~-0.2 m (duoi nguong); 29 diem"
+lo1,s03f49,p30,Car,1b3f6a5de75b31cc2a30edebc0cd028f7837c0b44fff7cfcae1fb6ca30f3bf48,P1,OK,,"pp_id 336; dat sat box -1.18 m -> day +0.16 m (doc, khong noi); 0 diem duoi day"
+lo1,s03f49,p35,Car,1b3f6a5de75b31cc2a30edebc0cd028f7837c0b44fff7cfcae1fb6ca30f3bf48,P1,OK,,"pp_id 140; xe xa 39 m; diem nam gon trong box"
+lo1,s04f15,p4,Car,1b3f6a5de75b31cc2a30edebc0cd028f7837c0b44fff7cfcae1fb6ca30f3bf48,P1,E2,chinh,"pp_id 478; day chim ~-0.75 m; diem xe bat dau tu +1.08 m, day box +0.11 m"
+lo1,s04f15,p16,Car,1b3f6a5de75b31cc2a30edebc0cd028f7837c0b44fff7cfcae1fb6ca30f3bf48,P1,OK,,"pp_id 113; day lech dat +0.06 m; 30 diem"
+lo1,s04f15,p24,Car,1b3f6a5de75b31cc2a30edebc0cd028f7837c0b44fff7cfcae1fb6ca30f3bf48,P1,OK,,"pp_id 628; day lech dat +0.05 m; 84 diem"
+lo1,s05f39,p33,Car,1b3f6a5de75b31cc2a30edebc0cd028f7837c0b44fff7cfcae1fb6ca30f3bf48,P1,OK,,"pp_id 987; dat sat box -0.93 m -> day +0.11 m (dat cao); 239 diem"
+lo1,s05f39,p40,Cyclist,1b3f6a5de75b31cc2a30edebc0cd028f7837c0b44fff7cfcae1fb6ca30f3bf48,P1,E2,chinh,"pp_id 412; day noi ~+0.5 m; 18 diem xe dap nam duoi day box"
+lo2,s01f05,p9,Car,fb5bde3bcdb7b8eb6e071c6274bf9a64ad839af7c8bb9e7db24b84bc6735c706,P1,OK,,"xe cao that ~1.96 m (van/SUV); day lech dat +0.08 m; 158 diem"
+lo2,s01f05,p19,Pedestrian,fb5bde3bcdb7b8eb6e071c6274bf9a64ad839af7c8bb9e7db24b84bc6735c706,P1,OK,,"day lech dat -0.02 m; 20 diem"
+lo2,s01f44,p34,Cyclist,fb5bde3bcdb7b8eb6e071c6274bf9a64ad839af7c8bb9e7db24b84bc6735c706,P1,E3,chinh,"qua nho 1.00x0.83x1.15 m; vat chi cao ~0.75 m; 13 diem"
+lo2,s02f22,p19,Car,fb5bde3bcdb7b8eb6e071c6274bf9a64ad839af7c8bb9e7db24b84bc6735c706,P1,OK,,"day lech dat +0.13 m; 265 diem"
+lo2,s03f33,p5,Car,fb5bde3bcdb7b8eb6e071c6274bf9a64ad839af7c8bb9e7db24b84bc6735c706,P1,OK,,"day lech dat +0.14 m; 88 diem"
+lo2,s03f33,p6,Cyclist,fb5bde3bcdb7b8eb6e071c6274bf9a64ad839af7c8bb9e7db24b84bc6735c706,P1,E2,chinh,"day noi ~+0.45 m; 10 diem"
+lo2,s05f28,p3,Cyclist,fb5bde3bcdb7b8eb6e071c6274bf9a64ad839af7c8bb9e7db24b84bc6735c706,P1,E4,chinh,"khong phai xe dap: vat dai 3.1 m, cao ~0.5 m"
+lo2,s05f28,p26,Truck,fb5bde3bcdb7b8eb6e071c6274bf9a64ad839af7c8bb9e7db24b84bc6735c706,P1,E6,nang,"box ma tai xe thu du lieu (0 m); 651 diem la noc xe thu (TK-3)"
+lo2,s05f28,p31,Car,fb5bde3bcdb7b8eb6e071c6274bf9a64ad839af7c8bb9e7db24b84bc6735c706,P1,OK,,"day lech dat +0.03 m; 1877 diem"
 lo3,s01f33,p2,Cyclist,cefc3b41a6fc7d7dcf1983363114aa6771919451806a8fc4e86ce93f360498d4,P2,OK,,pp_id 91
 lo3,s01f33,p28,Car,cefc3b41a6fc7d7dcf1983363114aa6771919451806a8fc4e86ce93f360498d4,P2,OK,,pp_id 854
 lo3,s03f14,p16,Car,cefc3b41a6fc7d7dcf1983363114aa6771919451806a8fc4e86ce93f360498d4,P2,OK,,pp_id 973
