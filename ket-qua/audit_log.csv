@@ -1,9 +1,39 @@
 lot,frame,box_id,class,pass,reviewer,opened,code,level,scope,fixed,note
-lo6,s01f56,p11,Car,3,P2,Y,OK,,box,Y,"Truoc base-ground_z +0.476 m (noi); sau -0.024 m (sat dat); nin 1139->1402"
-lo6,s03f57,p12,Car,3,P2,Y,OK,,box,Y,"Truoc base-ground_z +0.599 m (noi); sau +0.099 m (sat dat); nin 1235->1275"
-lo5,s01f18,p9,Car,2,P5,Y,E6,chinh,box,N,"pp_id 338; 0 diem LiDAR du score 0.92; box ma"
-lo5,s02f33,p2,Car,2,P5,Y,E6,chinh,box,N,"pp_id 166; 1 diem; score 0.22; box ma"
-lo5,s01f18,p21,Pedestrian,2,P5,Y,E2,chinh,box,N,"pp_id 487; day cao hon dat +0.74 m; kem E3 (l 1.17 m)"
-lo5,s04f58,p13,Car,2,P5,Y,OK,,box,N,"pp_id 374; box khong co; dat +0.07 m; yaw khop xe ben canh"
-lo4,s04f07,p6,Car,3,P5,Y,OK,,box,Y,"pp_id 156; sau sua 4.06x1.58x1.29 -> 4.67x1.83x1.51 m; nin 2424->4379; om tron xe"
-lo4,s05f09,p5,Car,3,P5,Y,OK,,box,Y,"pp_id 419; sau sua 4.00x1.52x1.24 -> 4.60x1.76x1.45 m; nin 1160->2319; om tron xe"
+lo1,s01f29,p4,Car,2,P2,Y,E6,nang,box,Y,0 diem LiDAR trong box (ghost); da xoa trong lo1_fixed.json
+lo1,s01f29,p5,Car,2,P2,Y,E6,nang,box,Y,0 diem LiDAR trong box (ghost); da xoa trong lo1_fixed.json
+lo1,s03f21,p2,Pedestrian,2,P2,Y,E6,nang,box,Y,0 diem LiDAR trong box (ghost); da xoa trong lo1_fixed.json
+lo1,s01f59,p1,Cyclist,2,P2,Y,E2,chinh,box,Y,base=-1.00m vs ground_z=-1.86m (+0.86m); ha dz=-0.8657 trong lo1_fixed.json
+lo1,s01f59,p2,Pedestrian,2,P2,Y,E2,chinh,box,Y,base=-1.46m vs ground_z=-2.38m (+0.92m); ha dz=-0.9223 trong lo1_fixed.json
+lo2,s01f05,p5,Cyclist,2,P2,Y,E3,chinh,box,Y,"lwh=(2.19,0.76,1.17) thap hon Bang 4.3 va base=-0.57m vs gz=-1.72m; sua h=1.41 dz=-1.1445"
+lo2,s01f05,p4,Car,2,P2,Y,E3,chinh,box,Y,"lwh=(4.60,2.49,2.58) vuot Bang 4.3; sua w=2.10 h=2.10 trong lo2_fixed.json"
+lo2,s05f28,p9,Bus,2,P2,Y,E3,chinh,box,Y,"lwh=(6.35,2.93,3.03) ngan hon Bang 4.3 Bus; sua l=10.01 trong lo2_fixed.json"
+lo2,s05f28,p27,Truck,2,P2,Y,E3,chinh,box,Y,"lwh=(9.37,3.38,3.72) rong hon Bang 4.3 Truck; sua w=2.60 trong lo2_fixed.json"
+lo2,s02f22,p1,Car,2,P2,Y,OK,,box,N,"Box doi chung >50m (dist=60.7m), kich thuoc chuan (4.14,1.76,1.57)"
+lo3,s01f33,p3,Cyclist,2,P3,Y,E6,nang,box,N,"CVAT #3 (pp_id=439): cuboid ma, khong co vat the that"
+lo3,s03f14,p17,Cyclist,2,P3,Y,OK,,lot,N,"CVAT #49 (pp_id=101): xoay +180 deg thanh sai chieu -> ban goc dung chieu, hoan tac L-YAW"
+lo3,s03f45,p3,Cyclist,2,P3,Y,OK,,lot,N,"CVAT #60 (pp_id=957): xoay +180 deg thanh sai chieu -> ban goc dung chieu, hoan tac L-YAW"
+lo3,s03f45,p14,Pedestrian,2,P3,Y,E6,nang,box,N,CVAT #71 (pp_id=19): khong co vat the that (ghost); khong phai L-Z
+lo3,s03f45,p10,Cyclist,2,P3,Y,E6,nang,box,N,CVAT #67 (pp_id=149): khong thay vat the (ghost)
+lo3,s03f45,p34,Cyclist,2,P3,Y,E1,chinh,box,N,"CVAT #91 (pp_id=565): ban goc nguoc chieu, xoay +180 deg moi dung -> loi le E1, khong phai ca lo"
+lo4,s02f06,p26,Car,2,P4,Y,E6,nang,box,N,"CVAT #26 (pp_id=255): sai cuboid, cho do khong co Car (ghost, score=0.32)"
+lo4,s03f52,p14,Car,2,P4,Y,E3,chinh,lot,N,"CVAT #74 (pp_id=792): dung chieu, cuboid bi co nho om vao vat the (3.72x1.44x1.24) -> xac nhan L-SIZE"
+lo4,s04f27,p1,Car,2,P4,Y,E3,chinh,lot,N,"CVAT #130 (pp_id=691): dung chieu, cuboid bi co nho om vao vat the (3.80x1.39x1.21) -> xac nhan L-SIZE"
+lo4,s03f52,p6,Cyclist,2,P4,Y,E6,nang,box,N,CVAT #66 (pp_id=432): khong co vat the o do (ghost)
+lo1,s04f15,p1,Car,3,P3,Y,E7,chinh,lot,N,"Xac minh lo1_fixed.json: box lech cum diem (dx=+0.77,dy=-0.66); thu dx=-0.40,dy=+0.35 tang 894->2788 diem -> bo sot L-XY"
+lo1,s03f49,p1,Car,3,P3,Y,E7,chinh,lot,N,"Xac minh lo1_fixed.json: box lech cum diem (dx=+1.58,dy=-0.27); thu dx=-0.40,dy=+0.35 tang 468->1020 diem -> bo sot L-XY"
+lo2,s01f05,p24,Car,3,P3,Y,OK,,lot,N,"Xac minh lo2_fixed.json: x=+14.1m, 443 pts, base-gz=+0.03m; dx=+1.41m do LiDAR chi quet mat gan -> L-NONE"
+lo2,s04f12,p4,Car,3,P3,Y,OK,,lot,N,"Xac minh lo2_fixed.json: x=-11.7m, 866 pts, base-gz=+0.12m; dx=-0.72m doi dau voi x>0 -> L-NONE"
+lo5,s01f18,p9,Car,2,P5,Y,E6,chinh,box,N,pp_id 338; 0 diem LiDAR du score 0.92; box ma
+lo5,s02f33,p2,Car,2,P5,Y,E6,chinh,box,N,pp_id 166; 1 diem; score 0.22; box ma
+lo5,s01f18,p21,Pedestrian,2,P5,Y,E2,chinh,box,N,pp_id 487; day cao hon dat +0.74 m; kem E3 (l 1.17 m)
+lo5,s04f58,p13,Car,2,P5,Y,OK,,box,N,pp_id 374; box khong co; dat +0.07 m; yaw khop xe ben canh
+lo6,s01f43,p3,Car,2,P1,Y,E2,chinh,box,N,pp_id 919; nghi day box cao hon mat dat qua Side/Front
+lo6,s01f56,p2,Cyclist,2,P1,Y,E2,,box,N,pp_id 612; script bao E2 nhung chua xac nhan truc quan; nghi lech tam hoac kich thuoc
+lo6,s01f56,p20,Pedestrian,2,P1,Y,E2,,box,N,pp_id 290; diem thua; chua du bang chung xac nhan E2
+lo6,s03f57,p1,Car,2,P1,Y,E2,chinh,box,N,pp_id 39; co dau hieu day box cao hon mat dat qua Front
+lo5,s01f40,p10,Car,3,P1,Y,OK,,box,N,pp_id 851; ground offset +0.136 m; 61 diem LiDAR; chua thay loi hinh hoc ro rang; giu nguyen
+lo5,s05f19,p31,Pedestrian,3,P1,Y,E2,chinh,box,N,pp_id 754; ground offset +0.742 m; 55 diem LiDAR; Side co diem nam duoi va ben phai box; nghi them lech tam
+lo6,s01f56,p11,Car,3,P2,Y,OK,,box,Y,Truoc base-ground_z +0.476 m (noi); sau -0.024 m (sat dat); nin 1139->1402
+lo6,s03f57,p12,Car,3,P2,Y,OK,,box,Y,Truoc base-ground_z +0.599 m (noi); sau +0.099 m (sat dat); nin 1235->1275
+lo4,s04f07,p6,Car,3,P5,Y,OK,,box,Y,pp_id 156; sau sua 4.06x1.58x1.29 -> 4.67x1.83x1.51 m; nin 2424->4379; om tron xe
+lo4,s05f09,p5,Car,3,P5,Y,OK,,box,Y,pp_id 419; sau sua 4.00x1.52x1.24 -> 4.60x1.76x1.45 m; nin 1160->2319; om tron xe

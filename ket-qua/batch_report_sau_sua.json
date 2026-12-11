@@ -4,8 +4,8 @@
     "flag": true,
     "type": "L-Z",
     "evidence": {
-      "median_base_car": -1.627,
-      "n_car": 139,
+      "median_base_car": -1.622,
+      "n_car": 140,
       "median_base_cyclist": -1.253,
       "n_cyclist": 69,
       "ref_cyclist": -1.56,
@@ -24,8 +24,8 @@
         "w": 1.73,
         "h": 1.49
       },
-      "inside_car": 0.576,
-      "n_car": 139,
+      "inside_car": 0.579,
+      "n_car": 140,
       "median_lwh_cyclist": {
         "l": 1.89,
         "w": 0.7,
@@ -48,13 +48,13 @@
     "flag": true,
     "type": "L-OTHER",
     "evidence": {
-      "n": 216,
-      "frac_e2": 0.403,
-      "n_e2": 87,
+      "n": 217,
+      "frac_e2": 0.424,
+      "n_e2": 92,
       "frac_e3": 0.009,
       "n_e3": 2,
-      "frac_e6": 0.069,
-      "n_e6": 15
+      "frac_e6": 0.023,
+      "n_e6": 5
     },
     "rule": "batch_rule_flagged"
   },

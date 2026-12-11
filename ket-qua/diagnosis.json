@@ -2,14 +2,17 @@
   "group": "01",
   "lots": {
     "lo1": {
-      "flag": false,
-      "type": "L-NONE",
-      "scope": "",
-      "fix": {},
-      "evidence": "đáy box so với mặt đất quanh box: Car +0.07, Cyclist +0.21, Pedestrian +0.13 m (đều < 0.3); cờ L-Z của script do so với REF_BASE toàn cục; lỗi lẻ: xóa 3 box ma E6, hạ đáy 2 box E2 (fix_log)",
+      "flag": true,
+      "type": "L-XY",
+      "scope": "Car, Cyclist, Pedestrian",
+      "fix": {
+        "dx": -0.4,
+        "dy": 0.35
+      },
+      "evidence": "mọi box lệch (+0.40, -0.35) m so với cụm điểm LiDAR ở cả Car, Cyclist, Pedestrian; dịch ngược dx -0.40, dy +0.35: tổng điểm trong box 30409 -> 45596 (+50%), box < 5 điểm 15 -> 5; 5 lô khác dịch tối ưu là (0, 0); phát hiện ở vòng 3 (P3: s04f15 p1 894 -> 2788 điểm, s03f49 p1 468 -> 1020 điểm); trước đó đã xóa 3 box ma, hạ đáy 2 box E2",
       "verdict": "Release",
-      "root_cause": "",
-      "opened": 0,
+      "root_cause": "cảm biến",
+      "opened": 7,
       "final_file": "lo1_fixed.json"
     },
     "lo2": {
@@ -20,7 +23,7 @@
       "evidence": "đáy so với mặt đất: Car +0.08, Cyclist +0.12 m; kích thước Car 4.39 x 1.83 x 1.56 m, 53% trong Bảng 4.3 như các lô khác; cờ L-XY (Car dx +0.46) là nhầm: lệch tâm theo hướng ra xa xe thu 1.08 m, các lô khác 0.76-0.99 m; lỗi lẻ E3: sửa 4 box",
       "verdict": "Release",
       "root_cause": "",
-      "opened": 0,
+      "opened": 7,
       "final_file": "lo2_fixed.json"
     },
     "lo3": {
@@ -28,10 +31,10 @@
       "type": "L-NONE",
       "scope": "",
       "fix": {},
-      "evidence": "Car đáy -1.73 m, 61% trong Bảng 4.3; cờ L-Z chỉ do 6 Pedestrian; QC thủ công 14 box: lỗi lẻ E6 và E2; xóa 4 box ma, hạ đáy 3 box, sửa 2 box E3",
+      "evidence": "Car đáy -1.73 m, 61% trong Bảng 4.3; cờ L-Z chỉ do 6 Pedestrian (lệch mặt đất +0.005 m); thử xoay Cyclist 180 độ (nghi L-YAW) rồi hoàn tác vì CVAT cho thấy bản gốc đúng chiều; lỗi lẻ: xóa 4 box ma, hạ đáy 3 box, sửa 2 box E3",
       "verdict": "Release",
       "root_cause": "",
-      "opened": 0,
+      "opened": 6,
       "final_file": "lo3_fixed.json"
     },
     "lo4": {
@@ -47,7 +50,7 @@
       "evidence": "Car 3.54 x 1.49 x 1.27 m so với 4.04 x 1.74 x 1.50 m ở lô khác (tỉ lệ 0.86), 0% trong Bảng 4.3 (n=135); Cyclist bình thường; sau sửa 4.07 x 1.72 x 1.49 m, 53% trong Bảng 4.3, E3 49 -> 2; xác minh pp_id 156, 419 ôm trọn xe (TK-2)",
       "verdict": "Release",
       "root_cause": "quy trình",
-      "opened": 2,
+      "opened": 6,
       "final_file": "lo4_fixed.json"
     },
     "lo5": {
@@ -58,7 +61,7 @@
       "evidence": "Car 4.12 x 1.74 x 1.50 m, đáy +0.14 m so với mặt đất, Cyclist +0.03 m; cờ L-Z chỉ do 10 Pedestrian; soi 4 box: 2 box ma E6 (pp_id 338, 166), 1 Pedestrian lơ lửng E2 (487), 1 Car không cờ OK (374): lỗi lẻ, giữ pre-label gốc (TK-3)",
       "verdict": "Release",
       "root_cause": "",
-      "opened": 4,
+      "opened": 6,
       "final_file": ""
     },
     "lo6": {
@@ -68,10 +71,10 @@
       "fix": {
         "dz": -0.5
       },
-      "evidence": "đáy Car -1.23 m, Cyclist -0.89 m (lô khác -1.62 đến -1.75 và -1.14 đến -1.58); cao hơn mặt đất +0.52 và +0.55 m; 70% box cờ E2; sau dz -0.5: Car +0.02, Cyclist +0.05 m, E2 135 -> 76; xác minh 2 box Car sát đất (TK-1); QC 1/11 lỗi lẻ",
+      "evidence": "đáy Car -1.23 m, Cyclist -0.89 m (lô khác -1.62 đến -1.75 và -1.14 đến -1.58); cao hơn mặt đất +0.52 và +0.55 m; 70% box cờ E2; sau dz -0.5: Car +0.02, Cyclist +0.05 m, E2 135 -> 76; xác minh 2 box Car sát đất (TK-1)",
       "verdict": "Release",
-      "root_cause": "quy trình",
-      "opened": 2,
+      "root_cause": "cảm biến",
+      "opened": 6,
       "final_file": "lo6_fixed.json"
     }
   }
