@@ -1,27 +1,104 @@
-# TK-1 · Nghi lỗi lệch độ cao có hệ thống tại lo6
+# TK-1 · Lỗi nghi lệch độ cao có hệ thống tại lo6
 
 - **Mã:** TK-1
 - **Batch:** lo6
-- **Mức:** chinh (đề xuất)
-- **Trạng thái:** mở
+- **Mức:** chinh
+- **Trạng thái:** mở – chờ xác minh độc lập vòng 3
 - **Kiểu:** L-Z
 - **Người phụ trách:** P1 – Nguyễn Thị Ngọc Mai
 
-- **Hiện tượng:** 135/192 box (70,3%) bị cảnh báo E2. Trung vị đáy box của nhiều class cao hơn tham chiếu.
+## 1. Hiện tượng
 
-- **Bằng chứng:**
-  - Car: 128 box, median_base=-1,230 m so với tham chiếu -1,740 m, lệch +0,510 m.
-  - Cyclist: 59 box, median_base=-0,890 m so với tham chiếu -1,560 m, lệch +0,670 m.
-  - Pedestrian: 5 box, median_base=-0,852 m so với tham chiếu -1,460 m, lệch +0,608 m.
-  - Median_ground_offset của Car là +0,518 m (117 mẫu hợp lệ), Cyclist là +0,555 m (56 mẫu hợp lệ).
-  - Nguồn: batch_report.json và flags.csv.
+135/192 box (70,3%) bị cảnh báo E2. Trung vị đáy cuboid của Car, Cyclist và Pedestrian đều cao hơn mức tham chiếu, cho thấy dấu hiệu sai lệch có hệ thống theo trục z.
 
-- **Ví dụ:** Chờ đối chiếu frame, box_id và kết quả mở box trong audit_log.csv.
+## 2. Bằng chứng định lượng
 
-- **Tác động:** Nếu xác nhận sai độ cao có hệ thống, dữ liệu có thể làm model học sai vị trí theo trục z và giảm chất lượng nhãn 3D.
+| Class | Số box | Median base (m) | Tham chiếu (m) | Độ lệch (m) |
+|---|---:|---:|---:|---:|
+| Car | 128 | -1,230 | -1,740 | +0,510 |
+| Cyclist | 59 | -0,890 | -1,560 | +0,670 |
+| Pedestrian | 5 | -0,852 | -1,460 | +0,608 |
 
-- **Nguyên nhân gốc nghi vấn:** Sai lệch trong model hoặc quy trình xử lý tọa độ. Chưa đủ bằng chứng để phân biệt.
+Trung vị độ lệch đáy box so với mặt đất cục bộ:
 
-- **Đề nghị:** Kiểm tra quy ước tâm và đáy cuboid, mặt đất tham chiếu, hiệu chuẩn và phép biến đổi tọa độ. Nếu kiểm tra trực quan xác nhận lỗi, thử hiệu chỉnh dz khoảng -0,5 m và đo lại các chỉ số.
+- Car: +0,518 m, 117 mẫu hợp lệ.
+- Cyclist: +0,555 m, 56 mẫu hợp lệ.
+- Pedestrian: +0,873 m, 5 mẫu hợp lệ.
 
-- **Đã làm:** Đã phân tích kết quả script. Chưa có tệp lo6_fixed.json và bằng chứng xác minh sau sửa trong repo hiện tại.
+Nguồn: `ket-qua/batch_report.json` và `ket-qua/flags.csv`.
+
+## 3. Ví dụ và kết quả kiểm định trực quan
+
+P1 đã mở 4 box thuộc 3 frame trong vòng 2:
+
+| Frame | Box ID | pp_id | Class | Nhận định |
+|---|---|---:|---|---|
+| s01f43 | p3 | 919 | Car | Có dấu hiệu đáy box cao hơn mặt đất qua Side/Front |
+| s01f56 | p2 | 612 | Cyclist | Nghi lệch tâm hoặc kích thước; chưa xác nhận E2 |
+| s01f56 | p20 | 290 | Pedestrian | Điểm LiDAR thưa; chưa đủ bằng chứng xác nhận E2 |
+| s03f57 | p1 | 39 | Car | Có dấu hiệu đáy box cao hơn mặt đất qua Front |
+
+Hai box Car ở hai frame khác nhau hỗ trợ nghi vấn L-Z. Tuy nhiên, bằng chứng trực quan chưa đủ để khẳng định toàn bộ các class đều mắc cùng một lỗi.
+
+Đã sử dụng 4 lượt mở box và gửi kết quả cho P3 tổng hợp vào `audit_log.csv`.
+
+## 4. Tác động
+
+Sai lệch độ cao có hệ thống có thể làm cuboid không bao phủ đúng vật thể, ảnh hưởng chất lượng nhãn 3D và khiến model học sai vị trí theo trục z.
+
+## 5. Nguyên nhân gốc nghi vấn
+
+Dữ liệu pre-label có dấu hiệu bị dịch cao theo trục z.
+
+Chưa đủ bằng chứng xác định nguyên nhân chính xác nằm ở model PointPillars, hiệu chuẩn cảm biến, quy ước tâm/đáy cuboid hay quy trình chuyển đổi tọa độ.
+
+## 6. Đề nghị
+
+- Kiểm tra quy ước tọa độ, tâm và đáy cuboid.
+- Kiểm tra hiệu chuẩn và mặt đất tham chiếu.
+- Thử phép hiệu chỉnh độ cao và đánh giá lại bằng script.
+- Xác minh độc lập trên các box khác với mẫu đã dùng để đề xuất phép sửa.
+
+## 7. Đã làm
+
+Đã áp dụng thử phép dịch dz=-0,5 m cho toàn bộ 192 box, không thay đổi kích thước, yaw hoặc số lượng box.
+
+Lệnh thực hiện:
+
+`python scripts/fix_lot.py data/lo6/prelabel.json --out local/trial_fixed/lo6_fixed.json --dz -0.5`
+
+Kết quả:
+
+| Chỉ số | Trước sửa | Sau sửa |
+|---|---:|---:|
+| Số box | 192 | 192 |
+| E2 | 135 | 76 |
+| E3 | 0 | 0 |
+| E6 | 8 | 6 |
+| Tổng cờ | 143 | 82 |
+| Median base Car (m) | -1,230 | -1,730 |
+| Median base Cyclist (m) | -0,890 | -1,390 |
+| Median base Pedestrian (m) | -0,852 | -1,352 |
+| Ground offset Car (m) | +0,518 | +0,018 |
+| Ground offset Cyclist (m) | +0,555 | +0,055 |
+| Ground offset Pedestrian (m) | +0,873 | +0,373 |
+
+Tổng số cờ giảm 61, tương đương 42,66%. Quy tắc `batch_rule_base` chuyển từ flag=true sang flag=false.
+
+P5 đã chạy lại script và xác nhận kết quả khớp.
+
+Car và Cyclist đạt ngưỡng trung vị lệch mặt đất không quá 0,3 m. Pedestrian vẫn vượt ngưỡng nhưng chỉ có 5 mẫu, nên chưa áp dụng phép sửa bổ sung.
+
+Bản sửa ứng viên đã được push lên GitHub:
+
+- `ket-qua/lo6_fixed.json`
+- `ket-qua/fix_log.csv`
+- Commit nhật ký sửa: `fb773cd`.
+
+## 8. Trạng thái xác minh
+
+Giữ bản sửa dz=-0,5 m làm ứng viên cho vòng 3.
+
+P2 cần kiểm tra độc lập 2 box khác với 4 box P1 đã mở để xác nhận hình học sau sửa.
+
+Hiện `rechecked=N`. Chưa đủ điều kiện đóng TK-1 hoặc quyết định Release do còn 76 cờ E2 và chưa có kết quả QC cuối cùng.
