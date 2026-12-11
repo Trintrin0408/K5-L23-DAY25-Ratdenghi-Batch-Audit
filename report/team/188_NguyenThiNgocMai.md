@@ -212,26 +212,31 @@ Các số đo này cho phép người khác chạy lại `batch_checks.py` và k
 
 ### Câu 2. Sau một phép sửa, bằng chứng nào cho bạn giữ hay hoàn tác? Nêu chỉ số trước và sau sửa, cách xác minh trên box khác.
 
-Tôi đánh giá phép sửa dựa trên cả chỉ số định lượng và kiểm tra trực quan độc lập.
+### Câu 2. Sau một phép sửa, bằng chứng nào cho bạn giữ hay hoàn tác? Nêu chỉ số trước và sau sửa, cách xác minh trên box khác.
 
-Ví dụ, tôi thử dịch dz=-0,5 m cho toàn bộ 192 box lo6.
+Tôi đánh giá phép sửa dựa trên thống kê trước–sau và kiểm định độc lập trên các box khác với mẫu đã dùng để xác định phép sửa.
 
-Sau sửa:
+Tại lo6, tôi thử dịch toàn bộ 192 box theo trục z với dz=-0,5 m.
 
-- E2 giảm 135 → 76.
-- E6 giảm 8 → 6.
+Kết quả:
+
+- E2 giảm từ 135 xuống 76.
+- E6 giảm từ 8 xuống 6.
 - E3 giữ nguyên 0.
-- Tổng cờ giảm 143 → 82.
-- Median ground offset Car giảm +0,518 → +0,018 m.
-- Median ground offset Cyclist giảm +0,555 → +0,055 m.
+- Tổng cờ giảm từ 143 xuống 82, tương đương 42,66%.
+- Median ground offset Car giảm từ +0,518 xuống +0,018 m.
+- Median ground offset Cyclist giảm từ +0,555 xuống +0,055 m.
 
-Các chỉ số cho thấy phép sửa cải thiện độ cao và không làm tăng số cờ E3, E6.
+P2 xác minh độc lập hai box Car:
 
-Tuy nhiên, vẫn còn 76 cờ E2 và Pedestrian còn lệch +0,373 m.
+- s01f56:p11: ground offset +0,476 → -0,024 m; số điểm LiDAR 1139 → 1402.
+- s03f57:p12: ground offset +0,599 → +0,099 m; số điểm LiDAR 1235 → 1275.
 
-Vì vậy, tôi giữ bản sửa làm ứng viên, chuyển cho P2 xác minh hai box khác với các box đã dùng ở vòng 2. Cần kiểm tra Side, Front và camera để đánh giá đáy cuboid, độ bao phủ vật thể và nguy cơ box bị dịch quá thấp.
+Cả hai box đều được P2 đánh giá OK và đạt ngưỡng lệch mặt đất ±0,3 m.
 
-Chỉ giữ phép sửa chính thức nếu kết quả xác minh độc lập hỗ trợ việc cải thiện hình học. Nếu hình học xấu đi hoặc phát sinh lỗi nghiêm trọng, cần hoàn tác hoặc điều chỉnh phạm vi phép sửa.
+Tôi quyết định giữ phép sửa vì có sự cải thiện định lượng và bằng chứng xác minh độc lập. Nếu phép sửa làm cuboid lệch khỏi vật thể, phát sinh lỗi nghiêm trọng hoặc không cải thiện hình học trên mẫu độc lập, tôi sẽ hoàn tác hoặc điều chỉnh phạm vi sửa.
+
+Tuy nhiên, giữ phép sửa không đồng nghĩa Release. Lo6 vẫn cần QC cuối cùng do còn các cảnh báo E2 và chưa xác minh đầy đủ mọi class.
 
 ### Câu 3. Nếu lô sau sửa chỉ còn 7 box đủ điều kiện QC, nhóm chọn quyết định gì và ghi ở đâu?
 

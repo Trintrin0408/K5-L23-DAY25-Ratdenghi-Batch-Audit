@@ -3,7 +3,7 @@
 - **Mã:** TK-1
 - **Batch:** lo6
 - **Mức:** chinh
-- **Trạng thái:** mở – chờ xác minh độc lập vòng 3
+- **Trạng thái:** mở – đã xác minh phép sửa, chờ QC cuối cùng
 - **Kiểu:** L-Z
 - **Người phụ trách:** P1 – Nguyễn Thị Ngọc Mai
 
@@ -95,10 +95,21 @@ Bản sửa ứng viên đã được push lên GitHub:
 - `ket-qua/fix_log.csv`
 - Commit nhật ký sửa: `fb773cd`.
 
-## 8. Trạng thái xác minh
+## 8. Kết quả xác minh độc lập vòng 3
 
-Giữ bản sửa dz=-0,5 m làm ứng viên cho vòng 3.
+P2 đã kiểm tra hai box Car khác với bốn box P1 sử dụng ở vòng 2.
 
-P2 cần kiểm tra độc lập 2 box khác với 4 box P1 đã mở để xác nhận hình học sau sửa.
+| Frame | Box ID | Ground offset trước (m) | Ground offset sau (m) | Điểm LiDAR trước | Điểm LiDAR sau | Kết quả |
+|---|---|---:|---:|---:|---:|---|
+| s01f56 | p11 | +0,476 | -0,024 | 1139 | 1402 | OK |
+| s03f57 | p12 | +0,599 | +0,099 | 1235 | 1275 | OK |
 
-Hiện `rechecked=N`. Chưa đủ điều kiện đóng TK-1 hoặc quyết định Release do còn 76 cờ E2 và chưa có kết quả QC cuối cùng.
+Cả hai box đều có độ lệch mặt đất sau sửa nằm trong ngưỡng ±0,3 m. Số điểm LiDAR nằm trong cuboid tăng sau phép sửa.
+
+Nguồn: audit_log.csv, reviewer=P2, pass=3.
+
+Quyết định: giữ phép sửa dz=-0,5 m cho lo6. Bản sửa đã được xác minh độc lập trên hai mẫu Car; cập nhật rechecked=Y trong fix_log.csv.
+
+Tuy nhiên, vẫn còn 76 cờ E2 và trung vị ground offset Pedestrian là +0,373 m. Chưa đủ bằng chứng để kết luận toàn bộ box đã đạt yêu cầu.
+
+Trạng thái TK-1: phép sửa đã được xác minh và giữ lại; chờ QC cuối cùng để quyết định đóng phiếu lỗi và Release/Hold/Rework.
