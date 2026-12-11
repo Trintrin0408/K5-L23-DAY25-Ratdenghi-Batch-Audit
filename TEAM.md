@@ -1,7 +1,7 @@
 # TEAM · Day 25
 
-- Mã nhóm:
-- Lớp:
+- Mã nhóm: 01
+- Lớp: L2
 
 Mỗi người có một mã vai `P1` … `P5`; dùng đúng mã này trong mọi nhật ký. T4 có 3 vòng, sau mỗi vòng lô chuyển sang người kế tiếp, nên mỗi lô qua 3 người. `lo1` … `lo6` trong bảng là 6 lô; số lô trong ô là lô bạn phụ trách ở vòng đó.
 
@@ -11,7 +11,11 @@ Mỗi người một dòng. Giữ nguyên cột MSSV vì `labkit` đối chiếu
 
 | MSSV | Họ và tên | Mã vai | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| 2A202603188 | Nguyễn Thị Ngọc Mai | P1 | Phụ trách hướng dẫn; máy giữ task lo1, lo2 |
+| 2A202603125 | Lê Trung Sang | P2 | Phụ trách script; máy giữ task lo3 |
+| 2A202603120 | Nguyễn Anh Tiến | P3 | Phụ trách nhật ký; máy giữ task lo4 |
+| 2A202603077 | Lương Hoàng Bảo Trân | P4 | Phụ trách QC; máy giữ task lo5 |
+| 2A202603164 | Vũ Tuyết Trinh | P5 | Nhắc giờ, đổi vòng, tên tệp, slide; máy giữ task lo6 |
 
 ## Chia vòng
 
@@ -41,10 +45,10 @@ Mỗi người một dòng. Giữ nguyên cột MSSV vì `labkit` đối chiếu
 
 | Vai trò | Thành viên |
 | --- | --- |
-| Phụ trách hướng dẫn: kế hoạch, mã lỗi, luật quyết định, nguyên nhân gốc | |
-| Phụ trách script: `batch_checks.py`, `fix_lot.py` | |
-| Phụ trách nhật ký: nhật ký mở box và sửa, ngân sách, báo cáo lỗi model, phiếu lỗi | |
-| Phụ trách QC: QC ≥ 60 box, `qc.csv`, `decision.md` | |
-| Thành viên thứ 5: nhắc giờ, đổi vòng, tên tệp, slide | |
+| Phụ trách hướng dẫn: kế hoạch, mã lỗi, luật quyết định, nguyên nhân gốc | P1 · Mai |
+| Phụ trách script: `batch_checks.py`, `fix_lot.py` | P2 · Sang |
+| Phụ trách nhật ký: nhật ký mở box và sửa, ngân sách, báo cáo lỗi model, phiếu lỗi | P3 · Tiến |
+| Phụ trách QC: QC ≥ 60 box, `qc.csv`, `decision.md` | P4 · Trân |
+| Thành viên thứ 5: nhắc giờ, đổi vòng, tên tệp, slide | P5 · Trinh |
 
 Làm lô nào thì ngồi máy giữ task của lô đó; máy chung giữ đủ 6 lô (xem [RULES](RULES.md)). Mỗi người ghi một quyết định mình đã đổi sau khi mở box, đưa vào slide 4.
